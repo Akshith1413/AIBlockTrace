@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: traceability-config
+data:
+  PORT: "4000"
+  CLIENT_ORIGIN: "http://localhost:4000"
+  DATA_FILE: "/data/db.json"
+  STORAGE_DIR: "/storage"
+  FABRIC_MODE: "local"

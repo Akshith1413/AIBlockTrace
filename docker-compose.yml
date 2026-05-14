@@ -1,0 +1,18 @@
+services:
+  traceability-app:
+    build: .
+    ports:
+      - "4000:4000"
+    environment:
+      PORT: 4000
+      JWT_SECRET: change-this-secret
+      CLIENT_ORIGIN: http://localhost:4000
+      DATA_FILE: /app/server/data/db.json
+      STORAGE_DIR: /app/server/storage
+    volumes:
+      - traceability-data:/app/server/data
+      - traceability-storage:/app/server/storage
+
+volumes:
+  traceability-data:
+  traceability-storage:

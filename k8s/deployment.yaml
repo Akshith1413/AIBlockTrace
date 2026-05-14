@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: traceability-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: traceability-app
+  template:
+    metadata:
+      labels:
+        app: traceability-app
+    spec:
+      containers:
+        - name: app
+          image: ai-block-trace:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 4000
+          envFrom:
+            - configMapRef:
+                name: traceability-config
+          env:
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: traceability-secrets
+                  key: jwt-secret
+                  optional: true
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 4000
+            initialDelaySeconds: 8
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: 4000
+            initialDelaySeconds: 20
+            periodSeconds: 20
+          volumeMounts:
+            - name: data
+              mountPath: /data
+            - name: storage
+              mountPath: /storage
+      volumes:
+        - name: data
+          emptyDir: {}
+        - name: storage
+          emptyDir: {}
